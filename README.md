@@ -211,6 +211,7 @@ origin allowed — a local origin is not one the API's CORS accepts.
 | `tests/backend/favorites.spec.ts`     | backend | Favorite → appears in `/me/favorites` → unfavorite round-trip. |
 | `tests/backend/likes.spec.ts`         | backend | Like → `likeCount` reflects it → unlike restores it. |
 | `tests/backend/comments.spec.ts`      | backend | Add → list → like → unlike → delete a comment; empty-body validation. |
+| `tests/backend/community-safety.spec.ts` | backend | Cooked photo add → list → remove; report rules; block → hidden from the feed → unblock. |
 | `tests/backend/drafts.spec.ts`        | backend | Upsert → get by id → list → latest → delete; UUID validation. |
 | `tests/backend/users.spec.ts`         | backend | Public profile, user recipes, self-follow rule, auth enforcement. |
 | `tests/backend/notifications.spec.ts` | backend | Inbox list, read-all, device-token register, platform validation. |
