@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import path from 'path';
 import { MATRIX_DEVICES, MATRIX_ROUTES, type MatrixDevice } from '../../helpers/device-matrix';
+import { prepareNetwork } from '../../helpers/network';
 
 /**
  * Responsive / visual matrix: every guest screen on every device shape.
@@ -82,30 +83,6 @@ async function settle(page: Page): Promise<void> {
   await page.waitForTimeout(SETTLE_MS);
 }
 
-/**
- * A local build (http://127.0.0.1) is not an origin the API's CORS allows, so
- * with RECIPELY_PROXY_API=1 the API calls are made from Node (route.fetch) and
- * answered with the page's origin allowed. Off for the deployed site.
- */
-async function proxyApi(page: Page): Promise<void> {
-  if (process.env.RECIPELY_PROXY_API !== '1') return;
-  await page.route(/https:\/\/(dev-)?api\.recipely\.net\/.*/, async (route) => {
-    const origin = route.request().headers()['origin'] ?? '*';
-    const cors = {
-      'access-control-allow-origin': origin,
-      'access-control-allow-credentials': 'true',
-      'access-control-allow-headers': route.request().headers()['access-control-request-headers'] ?? '*',
-      'access-control-allow-methods': 'GET,POST,PUT,PATCH,DELETE,OPTIONS',
-    };
-    if (route.request().method() === 'OPTIONS') {
-      await route.fulfill({ status: 204, headers: cors });
-      return;
-    }
-    const response = await route.fetch();
-    await route.fulfill({ response, headers: { ...response.headers(), ...cors } });
-  });
-}
-
 /** Opens the first card of a list (cards are pressables, not links) and returns the route it lands on. */
 async function firstDetailRoute(page: Page, list: string, pattern: RegExp): Promise<string | null> {
   await page.goto(list);
@@ -135,7 +112,7 @@ for (const device of MATRIX_DEVICES) {
     test('every guest screen holds its layout', async ({ page, browserName }, testInfo) => {
       test.skip(browserName === 'firefox' && device.isMobile, 'Firefox has no mobile emulation');
       test.setTimeout(240_000);
-      await proxyApi(page);
+      await prepareNetwork(page);
       const detail = await firstDetailRoute(page, '/recipes', /^\/recipes\/[^/?#]+$/);
       const creator = await firstDetailRoute(page, '/creators', /^\/creators\/[^/?#]+$/);
       const routes = [...MATRIX_ROUTES, ...(detail ? [detail] : []), ...(creator ? [creator] : [])];

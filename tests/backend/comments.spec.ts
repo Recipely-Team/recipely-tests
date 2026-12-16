@@ -42,7 +42,9 @@ test.describe('Backend · comments service', () => {
       }
     });
 
-    test('add → list → like → unlike → delete a comment', async ({ api, session }) => {
+    test('add → list → like → unlike → delete a comment', async ({ api, session }, info) => {
+      // Every new comment is read by an AI moderator, on a small daily quota.
+      test.skip(info.project.name !== 'backend-direct', 'Spends AI quota: runs once, on backend-direct.');
       const token = session.token;
       const id = await createRecipe(api, token, 'comment');
       try {
@@ -53,8 +55,12 @@ test.describe('Backend · comments service', () => {
           token,
         );
         expect(added.status).toBe(201);
-        const commentId = (added.decrypted as { data?: { id?: string } })?.data?.id;
+        const comment = (added.decrypted as { data?: { id?: string; moderationStatus?: string } })?.data;
+        const commentId = comment?.id;
         expect(commentId).toBeTruthy();
+        // Out of quota, the server keeps the comment as pending and shows it to
+        // nobody. That is its design, so say so instead of failing on the list.
+        test.skip(comment?.moderationStatus === 'pending', 'The AI moderator did not answer (quota?): comment left pending.');
 
         // LIST should include it
         const listed = await api.get(recipeCommentsPath(id), token);

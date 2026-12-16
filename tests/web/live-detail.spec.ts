@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import { prepareNetwork } from '../../helpers/network';
 import { RecipelyApi } from '../../helpers/api';
 import { login, CAN_RUN_AUTHED, AUTH_SKIP_REASON } from '../../helpers/auth';
 import { TEST_EMAIL, TEST_PASSWORD } from '../../helpers/config';
@@ -20,6 +21,7 @@ const PROJECTS = ['desktop-chromium', 'mobile-iphone'];
 const NUTRITION_HEADING = /^(Besin değerleri|BESİN DEĞERLERİ)$/;
 
 async function signIn(page: Page): Promise<void> {
+  await prepareNetwork(page);
   await page.goto('/login', { waitUntil: 'networkidle' });
   await page.getByPlaceholder('E-posta').fill(TEST_EMAIL);
   await page.getByPlaceholder('Şifre').fill(TEST_PASSWORD);
@@ -45,6 +47,7 @@ test.describe('Live · web recipe detail and import screen', () => {
     }
     test.skip(recipeId === undefined, 'no public recipe with two photos and a serving weight on this environment');
 
+    await prepareNetwork(page);
     await page.goto(`/recipes/${recipeId}`, { waitUntil: 'networkidle' });
 
     await expect(page.getByText(NUTRITION_HEADING)).toHaveCount(1);

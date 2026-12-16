@@ -72,6 +72,31 @@ spends another. A second full run within five minutes, or a run right after a ba
 of Maestro flows, fails the auth spec with `429 Too Many Requests`: the limiter
 working, not the API breaking. Wait five minutes and run again.
 
+### Against a local build
+
+Build the app for dev and serve the folder from one local address that also
+forwards `/api` to the dev API, so there is no cross-origin call:
+
+```bash
+# in recipely
+APP_VARIANT=development EXPO_PUBLIC_API_BASE_URL=http://127.0.0.1:8089 \
+  npx expo export --clear --platform web --output-dir /tmp/recipely-dev
+# here, once something serves that folder on :8089
+RECIPELY_WEB_URL=http://127.0.0.1:8089 RECIPELY_API_URL=https://dev-api.recipely.net npm run test:web
+```
+
+`--clear` matters: without it the bundle can keep the production API address from an
+earlier build. The "Helmet security headers" test needs the deployed site.
+
+### Ads and AI
+
+- **No live ads.** `helpers/network.ts` blocks the ad servers before the first page
+  opens; an automated view of a real ad is invalid traffic. Call `prepareNetwork(page)`
+  first in any new browser spec.
+- **Almost no AI.** The paid round-trips are behind their `RECIPELY_*_E2E` flags. The one
+  exception is the comment test: the server checks each new comment with a model that has a
+  small daily quota, so it runs once, and is skipped with a reason when the quota is spent.
+
 ## Reference
 
 <details>
@@ -95,6 +120,9 @@ Two reports are produced on every run, both in English:
 The authed specs share one account. `global-setup.ts` logs it in once per run
 and the workers read that session from `test-results/.session.json`; parallel
 logins used to queue behind password hashing and time out.
+
+`sessions.spec.ts` renews and then ends that login's refresh token, once per run.
+The access token the other specs use is not affected.
 
 The meal plan and diary write to dated, account-wide stores, so each backend
 project writes only inside its own far-future month (`helpers/calendar.ts`:
@@ -124,7 +152,7 @@ Backend:  /health (plain)  ·  /privacy /terms (HTML)  ·  /api/v1/** (AES-GCM e
 <summary><b>Device matrix (responsive / visual)</b></summary>
 
 `tests/matrix/device-matrix.spec.ts` opens every guest screen (onboarding, login,
-register, forgot password, the feed, a recipe detail, chefs, about, privacy) on 13
+register, forgot password, the feed, a recipe detail, chefs, games, about, privacy) on 13
 device shapes (`helpers/device-matrix.ts`): iPhone SE / 15 Pro Max, Pixel 7, Galaxy
 Z Fold 5 folded (344×882) and unfolded (690×829), Surface Duo single (540×720) and
 spanned (1114×720), iPad Mini, iPad Pro 11 landscape, Galaxy Tab S4, and desktop

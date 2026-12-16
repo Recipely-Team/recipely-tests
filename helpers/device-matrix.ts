@@ -48,6 +48,7 @@ export const MATRIX_ROUTES: readonly string[] = [
   '/forgot-password',
   '/recipes',
   '/creators',
+  '/games',
   '/about',
   '/privacy',
 ];

@@ -27,6 +27,8 @@ import {
 /** The session returned by a successful login. */
 export interface Session {
   token: string;
+  /** Absent on a server that does not hand out renewable sessions. */
+  refreshToken?: string;
   user: {
     id: string;
     email: string;
@@ -67,11 +69,11 @@ export async function login(request: APIRequestContext): Promise<Session> {
   }
   // The decrypted body is `{ data: { token, user } }` — token and the user
   // object are siblings, not a flattened record.
-  const data = (result.decrypted as { data?: { token?: string; user?: Session['user'] } })?.data;
+  const data = (result.decrypted as { data?: Partial<Session> })?.data;
   if (!data?.token || !data.user) {
     throw new Error('Login response had no token/user — unexpected payload shape.');
   }
-  return { token: data.token, user: data.user };
+  return { token: data.token, user: data.user, refreshToken: data.refreshToken };
 }
 
 /**

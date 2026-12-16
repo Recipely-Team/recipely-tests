@@ -8,6 +8,7 @@ import {
   MEAL_PLAN_INGREDIENTS_PATH,
   MEAL_PLAN_COPY_PATH,
   MEAL_PLAN_ENTRIES_PATH,
+  MEAL_PLAN_SUGGESTION_PATH,
   mealPlanEntryPath,
   mealPlanEatenPath,
 } from '../../helpers/config';
@@ -54,6 +55,19 @@ test.describe('Backend · meal plan service', () => {
         session.token,
       );
       expect(result.status).toBe(400);
+    });
+
+    // A week nobody plans in, so the draft always has all seven evenings free.
+    test('"Plan my week" drafts seven dinners and saves nothing', async ({ api, session }, info) => {
+      const weekStart = projectDay(info, 20);
+      const path = `${MEAL_PLAN_SUGGESTION_PATH}?weekStart=${weekStart}&meals=DINNER&seed=7`;
+      const draft = await api.get(path, session.token);
+      expect(draft.status, JSON.stringify(draft.decrypted)).toBe(200);
+      expect(dataOf(draft).weekStart).toBe(weekStart);
+      expect(dataOf(draft).slots).toHaveLength(7);
+
+      const saved = await api.get(`${MEAL_PLAN_PATH}?from=${weekStart}&to=${projectDay(info, 26)}`, session.token);
+      expect(entriesOf(saved)).toHaveLength(0);
     });
 
     test('plan → read → ingredients → edit → eaten → copy week → clear', async ({ api, session }, info) => {

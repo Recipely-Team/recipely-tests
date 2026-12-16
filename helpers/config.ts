@@ -172,3 +172,22 @@ export const DIARY_MEAL_PARSE_PATH = '/diary/meal-parse';
 
 export const FRIDGE_SCAN_PATH = '/fridge/scan';
 export const FRIDGE_IDEAS_PATH = '/fridge/ideas';
+
+// Features added since November 2026 (sessions, games, chef, Premium, launch
+// checks, week suggestions). Same rule: relative to API_V1_URL.
+export const AUTH_REFRESH_PATH = '/auth/refresh';
+export const AUTH_LOGOUT_PATH = '/auth/logout';
+export const GAMES_PATH = '/games';
+export const gameSessionPath = (id: string): string => `/games/${id}/session`;
+export const ME_CHEF_PATH = '/me/chef';
+export const SUBSCRIPTION_STATUS_PATH = '/subscriptions/status';
+export const SUBSCRIPTION_VERIFY_PATH = '/subscriptions/verify';
+export const APP_VERSION_PATH = '/app/version';
+export const APP_CAMPAIGNS_PATH = '/app/campaigns';
+export const ATTESTATION_CHALLENGE_PATH = '/attestation/challenge';
+export const ASSISTANT_INTENT_TOKEN_PATH = '/assistant/intent-token';
+export const MEAL_PLAN_SUGGESTION_PATH = '/me/meal-plan/suggestion';
+
+/** Read by the games themselves, outside /api/v1 and outside the envelope. */
+export const GAME_PLAYER_URL: string = `${API_URL}/games/v1/me`;
+export const JWKS_URL: string = `${API_URL}/.well-known/jwks.json`;
