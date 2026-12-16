@@ -1,7 +1,24 @@
 # From a fresh install to the login screen. Since the 2026 welcome tour (#609)
 # a cleared app opens on the tour; "Sign in" there leads to the login screen.
-appId: ${APP_ID}
+appId: ${APP_ID || "com.recipely.app"}
 ---
+# iOS, first launch: Google's consent explainer ("Our app wants to stay free
+# for you") and then Apple's tracking prompt sit over the tour for a moment.
+# A user answers them; so does the flow. Android shows neither.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - extendedWaitUntil:
+          visible: "Continue"
+          timeout: 25000
+          optional: true
+      - tapOn:
+          text: "Continue"
+          optional: true
+      - tapOn:
+          text: "Ask App Not to Track"
+          optional: true
 - runFlow:
     when:
       notVisible: "Sign in to view your recipes."

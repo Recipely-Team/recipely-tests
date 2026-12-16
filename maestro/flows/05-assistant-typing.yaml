@@ -7,9 +7,7 @@
 #
 #   maestro test maestro/flows/05-assistant-typing.yaml \
 #     -e MAESTRO_EMAIL=you@example.com -e MAESTRO_PASSWORD=secret
-appId: ${APP_ID}
-env:
-  APP_ID: com.recipely.app
+appId: ${APP_ID || "com.recipely.app"}
 tags:
   - ios
   - android

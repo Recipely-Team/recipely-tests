@@ -1,7 +1,7 @@
 # Fresh install → signed in on the recipes feed. Needs MAESTRO_EMAIL and
 # MAESTRO_PASSWORD. The microphone is granted and notifications denied up front,
 # so no system prompt sits over the app.
-appId: ${APP_ID}
+appId: ${APP_ID || "com.recipely.app"}
 ---
 - launchApp:
     clearState: true

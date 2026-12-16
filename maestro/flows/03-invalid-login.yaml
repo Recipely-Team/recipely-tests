@@ -1,9 +1,7 @@
 # Native invalid-credentials path — exercises a real backend round-trip
 # (the installed build carries the real AES envelope key) and asserts the
 # inline error banner.
-appId: ${APP_ID}
-env:
-  APP_ID: com.recipely.app
+appId: ${APP_ID || "com.recipely.app"}
 tags:
   - ios
   - android

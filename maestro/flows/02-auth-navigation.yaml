@@ -1,7 +1,5 @@
 # Native navigation between the auth screens (login → register → forgot).
-appId: ${APP_ID}
-env:
-  APP_ID: com.recipely.app
+appId: ${APP_ID || "com.recipely.app"}
 tags:
   - ios
   - android

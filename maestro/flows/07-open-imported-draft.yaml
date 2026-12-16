@@ -11,9 +11,8 @@
 # `import-live` — run it before a release, not on every change:
 #   maestro test maestro/flows/07-open-imported-draft.yaml \
 #     -e MAESTRO_EMAIL=you@example.com -e MAESTRO_PASSWORD=secret
-appId: ${APP_ID}
+appId: ${APP_ID || "com.recipely.app"}
 env:
-  APP_ID: com.recipely.app
   REEL_URL: https://www.instagram.com/reel/DcBqwv5Nsx7/
 tags:
   - ios

@@ -3,9 +3,8 @@
 #
 # No model call: the flow checks the offer and does NOT tap it (tapping starts
 # a generation at once).
-appId: ${APP_ID}
+appId: ${APP_ID || "com.recipely.app"}
 env:
-  APP_ID: com.recipely.app
   NO_SUCH_DISH: zzqx kebab
 tags:
   - ios

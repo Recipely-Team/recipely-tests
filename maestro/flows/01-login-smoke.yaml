@@ -3,9 +3,7 @@
 #
 # appId is overridable so you can point at the dev client (com.recipely.app.dev):
 #   APP_ID=com.recipely.app.dev maestro test maestro/flows/01-login-smoke.yaml
-appId: ${APP_ID}
-env:
-  APP_ID: com.recipely.app
+appId: ${APP_ID || "com.recipely.app"}
 tags:
   - ios
   - android

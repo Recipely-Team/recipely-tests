@@ -8,9 +8,7 @@
 # still holds the full string. So this flow leaves a screenshot per screen in
 # artifacts/largest-text/ to look at, and fails only if a screen cannot be
 # reached.
-appId: ${APP_ID}
-env:
-  APP_ID: com.recipely.app
+appId: ${APP_ID || "com.recipely.app"}
 tags:
   - ios
   - android
