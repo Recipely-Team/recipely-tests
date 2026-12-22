@@ -36,6 +36,9 @@ test.describe('Backend · community safety', () => {
   });
 
   test.describe('authenticated', () => {
+    // One after another: the block test blocks the house account for a moment, and a cooked
+    // photo added to a house recipe in that moment is rightly refused (403), failing the run.
+    test.describe.configure({ mode: 'serial' });
     test.skip(!CAN_RUN_AUTHED, AUTH_SKIP_REASON);
 
     test('block → listed → unblock → gone', async ({ api, session }, info) => {
