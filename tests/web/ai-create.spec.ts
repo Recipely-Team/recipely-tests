@@ -1,4 +1,4 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 import { Recipely } from '../../helpers/recipely';
 import { RecipelyApi } from '../../helpers/api';
 import { login } from '../../helpers/auth';
