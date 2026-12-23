@@ -1,7 +1,7 @@
 {
   "name": "recipely-tests",
   "version": "1.0.0",
-  "description": "End-to-end automation tests for Recipely \u2014 backend (api.recipely.net), web frontend, and mobile (Playwright device emulation + Maestro native).",
+  "description": "End-to-end automation tests for Recipely — backend (api.recipely.net), web frontend, and mobile (Playwright device emulation + Maestro native).",
   "private": true,
   "type": "commonjs",
   "scripts": {
@@ -26,7 +26,9 @@
     "maestro:live": "maestro test maestro/flows --include-tags=assistant-live,import-live",
     "verify:native-bundle": "node scripts/assert-native-assistant-bundle.mts",
     "maestro:largest-text": "bash scripts/maestro-largest-text.sh",
-    "maestro:small-screen": "bash scripts/maestro-small-screen.sh"
+    "maestro:small-screen": "bash scripts/maestro-small-screen.sh",
+    "lint": "eslint .",
+    "check": "npm run typecheck && npm run lint && playwright test --list --reporter=list"
   },
   "keywords": [
     "recipely",
@@ -36,8 +38,12 @@
   ],
   "license": "ISC",
   "devDependencies": {
+    "@eslint/js": "^9.39.5",
     "@playwright/test": "^1.60.0",
     "@types/node": "^25.9.3",
-    "typescript": "^6.0.3"
+    "eslint": "^9.39.5",
+    "eslint-plugin-playwright": "^2.12.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0"
   }
 }

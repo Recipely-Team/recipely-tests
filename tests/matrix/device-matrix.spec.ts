@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import path from 'path';
-import { MATRIX_DEVICES, MATRIX_ROUTES, type MatrixDevice } from '../../helpers/device-matrix';
+import { MATRIX_DEVICES, MATRIX_ROUTES } from '../../helpers/device-matrix';
 import { prepareNetwork } from '../../helpers/network';
 
 /**
