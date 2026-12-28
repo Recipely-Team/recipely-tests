@@ -20,7 +20,6 @@ test.describe('Live · the allergy notice in the recipe editor', () => {
   test.skip(!CAN_RUN_AUTHED, AUTH_SKIP_REASON);
   test.beforeEach(({}, info) => test.skip(!PROJECTS.includes(info.project.name), 'Runs on one desktop and one phone only.'));
 
-
   test('names what the cook avoids, and says a changed line was not checked', async ({ page, request }, info) => {
     const api = new RecipelyApi(request, 'en');
     const { token } = await login(request);
