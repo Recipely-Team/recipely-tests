@@ -110,17 +110,19 @@ test.describe('Backend · community safety', () => {
         timeout: 60_000,
       });
       expect(added.status()).toBe(201);
-      const mine = async (): Promise<string | undefined> =>
+      // Newest first; an interrupted run may have left older ones behind, so follow this one by its id.
+      const mine = async (): Promise<string[]> =>
         rows<{ id: string; cookId: string }>((await api.get(photos, session.token)).decrypted)
-          .find((photo) => photo.cookId === session.user.id)?.id;
-      const photoId = await mine();
+          .filter((photo) => photo.cookId === session.user.id)
+          .map((photo) => photo.id);
+      const [photoId] = await mine();
       expect(photoId).toBeTruthy();
       try {
         expect((await api.post(`${photos}/${photoId}/report`, { reason: 'spam' }, session.token)).status).toBe(403);
       } finally {
         expect((await api.del(`${photos}/${photoId}`, session.token)).status).toBe(204);
       }
-      expect(await mine()).toBeUndefined();
+      expect(await mine()).not.toContain(photoId);
     });
   });
 });
