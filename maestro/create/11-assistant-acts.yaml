@@ -1,0 +1,24 @@
+# The assistant does what it is asked: writes a recipe, and "save" keeps it private instead of asking
+# to publish it to everyone (v1.21.1). Cost: two assistant turns and one generation.
+appId: ${APP_ID || "com.recipely.app"}
+# The chef never stands still, so each tap is told not to wait for the screen to settle.
+tags: [android, authed, create-live, assistant-live]
+---
+- launchApp:
+    stopApp: true
+    permissions: { microphone: allow }
+- extendedWaitUntil: { visible: "Generate a recipe with AI", timeout: 20000 }
+- tapOn: { text: "Open the assistant", waitToSettleTimeoutMs: 500 }
+- tapOn: { text: "Assistant.*", waitToSettleTimeoutMs: 500 }
+- tapOn: { text: "Ask by typing", waitToSettleTimeoutMs: 500 }
+- tapOn: { text: "Type instead", waitToSettleTimeoutMs: 500 }
+- inputText: "create a recipe for tomato soup"
+- tapOn: { text: "Send", waitToSettleTimeoutMs: 500 }
+- extendedWaitUntil: { visible: "Created a recipe.*", timeout: 100000 }
+- extendedWaitUntil: { visible: "AI draft", timeout: 100000 }
+- tapOn: { text: "Type instead", waitToSettleTimeoutMs: 500 }
+- inputText: "save the recipe"
+- tapOn: { text: "Send", waitToSettleTimeoutMs: 500 }
+- extendedWaitUntil: { visible: "Saved|Publish this recipe.*", timeout: 60000 }
+- assertNotVisible: "Publish this recipe.*"
+- takeScreenshot: assistant-saved

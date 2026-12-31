@@ -1,0 +1,7 @@
+# Starts the app on its first screen.
+appId: ${APP_ID || "com.recipely.app"}
+tags: [android, authed]
+---
+- launchApp:
+    stopApp: true
+- extendedWaitUntil: { visible: "Generate a recipe with AI", timeout: 20000 }

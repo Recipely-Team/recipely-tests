@@ -1,0 +1,23 @@
+# A photo of food -> the ingredients -> ideas -> a whole recipe. The newest picture in the gallery
+# must show food (tests/fixtures/fridge.jpg). Cost: three model calls.
+appId: ${APP_ID || "com.recipely.app"}
+tags: [android, authed, create-live]
+---
+- launchApp:
+    stopApp: true
+- extendedWaitUntil: { visible: "Generate a recipe with AI", timeout: 20000 }
+- tapOn: "Generate a recipe with AI"
+- tapOn: ".*From my fridge.*"
+- tapOn: "Choose photos"
+- tapOn: { text: "Photo taken on.*", index: 0 }
+- tapOn: "Add.*|Done"
+- tapOn: "Find ingredients"
+- extendedWaitUntil: { visible: "We found .*", timeout: 100000 }
+- takeScreenshot: fridge-found
+- tapOn: "Show recipe ideas"
+- extendedWaitUntil: { visible: "Uses .*", timeout: 100000 }
+- takeScreenshot: fridge-ideas
+- tapOn: { text: ".* min, (Easy|Medium|Hard)", index: 0 }
+- extendedWaitUntil: { visible: "Preview", timeout: 150000 }
+- tapOn: "Save"
+- extendedWaitUntil: { visible: "Saved to your recipes.*", timeout: 60000 }

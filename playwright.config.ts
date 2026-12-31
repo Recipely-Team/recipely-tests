@@ -51,6 +51,10 @@ export default defineConfig({
     { name: 'matrix-webkit', testMatch: /tests\/matrix\/.*\.spec\.ts$/, use: { browserName: 'webkit' } },
     { name: 'matrix-firefox', testMatch: /tests\/matrix\/.*\.spec\.ts$/, use: { browserName: 'firefox' } },
 
+    // ---------- Installed Android app ----------
+    // Every screen of the real app on a connected device: `npm run android:tour`.
+    { name: 'android-native', testMatch: /tests\/native\/.*\.spec\.ts$/, retries: 0 },
+
     // ---------- Backend · direct (server-to-server caller) ----------
     // The "wire" view: a plain API client with no app identity, like curl or a
     // server integration. Proves each service works for any authorized caller.

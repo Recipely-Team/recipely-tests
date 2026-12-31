@@ -1,0 +1,28 @@
+# The kept draft opens again with everything in it, gets a photo, is saved and published. The recipe stays public on dev. The newest picture in the gallery is used.
+appId: ${APP_ID || "com.recipely.app"}
+tags: [android, authed, create-live]
+---
+- launchApp:
+    stopApp: true
+- extendedWaitUntil: { visible: "Generate a recipe with AI", timeout: 20000 }
+- tapOn: "Generate a recipe with AI"
+- scrollUntilVisible: { element: "CONTINUE YOUR DRAFT", direction: DOWN, centerElement: true }
+- tapOn: "CONTINUE YOUR DRAFT"
+- extendedWaitUntil: { visible: "Preview", timeout: 30000 }
+- tapOn: "Add a cover photo"
+- tapOn: "Add photos"
+- tapOn: "CHOOSE FROM LIBRARY"
+- tapOn: { text: "Photo taken on.*", index: 0 }
+- tapOn: "Add.*|Done"
+- waitForAnimationToEnd: { timeout: 5000 }
+- tapOn: "Done"
+- tapOn: "Save"
+- extendedWaitUntil: { visible: "Saved to your recipes.*", timeout: 90000 }
+# The "Saved" message lies over the button for a few seconds.
+- extendedWaitUntil: { notVisible: "Saved to your recipes.*", timeout: 15000 }
+- tapOn: "Publish"
+- extendedWaitUntil: { visible: "Publish this recipe.*", timeout: 10000 }
+- tapOn: { text: "Publish", below: "Publish this recipe.*" }
+# The AI looks at the words and the photo first.
+- extendedWaitUntil: { visible: "Everyone can see it in the feed", timeout: 100000 }
+- takeScreenshot: published
