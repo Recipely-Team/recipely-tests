@@ -1,0 +1,18 @@
+# A photo of a written recipe -> the draft -> saved. The newest picture in the gallery must be
+# tests/fixtures/recipe.png (scripts/android-create.sh puts it there). Cost: one model call.
+appId: ${APP_ID || "com.recipely.app"}
+tags: [android, authed, create-live]
+---
+- launchApp:
+    stopApp: true
+- extendedWaitUntil: { visible: "Generate a recipe with AI", timeout: 20000 }
+- tapOn: "Generate a recipe with AI"
+- tapOn: "Read from a photo or PDF"
+- tapOn: "Choose from library"
+- tapOn: { text: "Photo taken on.*", index: 0 }
+- tapOn: "Add.*|Done"
+- tapOn: "Read recipe"
+- extendedWaitUntil: { visible: "Preview", timeout: 150000 }
+- takeScreenshot: photo-draft
+- tapOn: "Save"
+- extendedWaitUntil: { visible: "Saved to your recipes.*", timeout: 60000 }

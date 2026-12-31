@@ -1,0 +1,11 @@
+# No network: the app says so and keeps what was typed, instead of spinning. The spec turns the radios off.
+appId: ${APP_ID || "com.recipely.app"}
+tags: [android, authed, create-live]
+---
+- tapOn: "Generate a recipe with AI"
+- tapOn: "e.g. a cosy.*"
+- inputText: "rice pudding"
+- hideKeyboard
+- tapOn: "Generate recipe"
+- extendedWaitUntil: { visible: ".*(connection|offline|internet).*", timeout: 30000 }
+- takeScreenshot: offline

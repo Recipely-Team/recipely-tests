@@ -1,0 +1,11 @@
+# Continues 01: ask for a change, apply it, save, open the saved recipe. Cost: one model call.
+appId: ${APP_ID || "com.recipely.app"}
+tags: [android, authed, create-live]
+---
+- tapOn: "Make it vegan"
+- extendedWaitUntil: { visible: "Proposed changes", timeout: 120000 }
+- takeScreenshot: refine-proposal
+- tapOn: "Apply"
+- tapOn: "Save"
+- extendedWaitUntil: { visible: "Recipe saved|View recipe|Saved to your recipes.*", timeout: 60000 }
+- takeScreenshot: saved

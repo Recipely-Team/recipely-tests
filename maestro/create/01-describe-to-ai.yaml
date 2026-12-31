@@ -1,0 +1,18 @@
+# Describe a dish -> the AI writes it -> the preview (with its tips) opens.
+#
+# Guards v1.19.0-v1.21.1: the tips card carried a value Android does not know, and the whole app
+# went white the moment the recipe arrived. Cost: one model call.
+appId: ${APP_ID || "com.recipely.app"}
+tags: [android, authed, create-live]
+---
+- launchApp:
+    stopApp: true
+- extendedWaitUntil: { visible: "Generate a recipe with AI", timeout: 20000 }
+- tapOn: "Generate a recipe with AI"
+- tapOn: "e.g. a cosy.*"
+- inputText: "simple menemen with peppers for two"
+- hideKeyboard
+- tapOn: "Generate recipe"
+- extendedWaitUntil: { visible: "Preview", timeout: 150000 }
+- scrollUntilVisible: { element: "Tips", direction: DOWN, timeout: 40000 }
+- takeScreenshot: ai-preview

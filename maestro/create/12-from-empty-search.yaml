@@ -1,0 +1,17 @@
+# A search that finds nothing -> "Create ... with AI" -> the recipe. Cost: one model call.
+appId: ${APP_ID || "com.recipely.app"}
+tags: [android, authed, create-live]
+env:
+  DISH: quince and walnut salad
+---
+- launchApp:
+    stopApp: true
+- extendedWaitUntil: { visible: "Generate a recipe with AI", timeout: 20000 }
+- tapOn: "Search recipes.*"
+- inputText: ${DISH}
+- extendedWaitUntil: { visible: "Nothing for .${DISH}. yet", timeout: 15000 }
+- scrollUntilVisible: { element: "Create .${DISH}. with AI", direction: DOWN }
+- tapOn: "Create .${DISH}. with AI"
+- extendedWaitUntil: { visible: "Preview", timeout: 150000 }
+- tapOn: "Save"
+- extendedWaitUntil: { visible: "Saved to your recipes.*", timeout: 60000 }

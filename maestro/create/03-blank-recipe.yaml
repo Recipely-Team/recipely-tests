@@ -1,0 +1,33 @@
+# A recipe typed by hand, with no AI at all.
+appId: ${APP_ID || "com.recipely.app"}
+tags: [android, authed, create-live]
+---
+- launchApp:
+    stopApp: true
+- extendedWaitUntil: { visible: "Generate a recipe with AI", timeout: 20000 }
+- tapOn: "Generate a recipe with AI"
+- scrollUntilVisible: { element: "Start from a blank recipe", direction: DOWN, centerElement: true }
+- tapOn: "Start from a blank recipe"
+- extendedWaitUntil: { visible: "Preview", timeout: 20000 }
+- tapOn: "e.g. Lemon Garlic Pasta"
+- inputText: "Handwritten toast"
+- hideKeyboard
+# Saving too early says what is missing instead of failing.
+- tapOn: "Save"
+- assertVisible: "Please add a name and at least one ingredient."
+- tapOn: "OK"
+- scrollUntilVisible: { element: "Add ingredient.*", direction: DOWN, centerElement: true }
+- tapOn: "Add ingredient.*"
+- scrollUntilVisible: { element: "e.g. 2 tbsp olive oil", direction: UP, centerElement: true }
+- tapOn: "e.g. 2 tbsp olive oil"
+- inputText: "2 slices bread"
+- hideKeyboard
+- scrollUntilVisible: { element: "Add step", direction: DOWN, centerElement: true }
+- tapOn: "Add step"
+- scrollUntilVisible: { element: "What to do in this step.*", direction: DOWN, centerElement: true }
+- tapOn: "What to do in this step.*"
+- inputText: "Toast the bread."
+- hideKeyboard
+- takeScreenshot: blank-filled
+- tapOn: "Save"
+- extendedWaitUntil: { visible: "Saved to your recipes.*", timeout: 60000 }

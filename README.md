@@ -58,6 +58,7 @@ npm run report            # last HTML report
 npm run maestro           # all native flows on the connected device
 npm run maestro:ios
 npm run maestro:android
+npm run android:tour -- --create   # before every app release: every screen, every way to create
 
 # Real iOS Simulator visual smoke of the web build (Safari + screenshot)
 npm run ios:sim

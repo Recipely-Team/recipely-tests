@@ -44,6 +44,20 @@ npm run maestro:android    # flows tagged android
 maestro test maestro/flows/01-login-smoke.yaml
 ```
 
+## Before every app release (Android)
+
+```bash
+npm run android:tour -- --create
+```
+
+Signs in, opens and scrolls **every** screen of the installed release build while reading the system
+log, then creates a recipe in every way the app offers (`maestro/create/`). It needs an emulator with
+a RELEASE build that talks to dev, spends about 15 model calls on dev, and leaves the recipes it made
+on the dev test account, listed at the end. `SKIP_SIGN_IN=1` skips the sign-in when the app already is.
+
+It exists because v1.19.0 to v1.21.1 went white on Android after an AI recipe while every other check
+was green: a value only Android refuses shows on Android only.
+
 ## Flows
 
 | File | Covers |

@@ -1,0 +1,25 @@
+# A PDF of a recipe (Download/recipe.pdf on the phone) -> the draft -> saved. Cost: one model call.
+appId: ${APP_ID || "com.recipely.app"}
+tags: [android, authed, create-live]
+---
+- launchApp:
+    stopApp: true
+- extendedWaitUntil: { visible: "Generate a recipe with AI", timeout: 20000 }
+- tapOn: "Generate a recipe with AI"
+- tapOn: "Read from a photo or PDF"
+- tapOn: "Choose a PDF"
+# The chooser opens on "Recent"; a tap on its sliding menu does not always land, so ask again.
+- repeat:
+    times: 4
+    while: { notVisible: "recipe.pdf" }
+    commands:
+      - tapOn: "Show roots"
+      - waitForAnimationToEnd: { timeout: 3000 }
+      - tapOn: "Downloads"
+      - waitForAnimationToEnd: { timeout: 3000 }
+- tapOn: "recipe.pdf"
+- tapOn: "Read recipe"
+- extendedWaitUntil: { visible: "Preview", timeout: 150000 }
+- takeScreenshot: pdf-draft
+- tapOn: "Save"
+- extendedWaitUntil: { visible: "Saved to your recipes.*", timeout: 60000 }

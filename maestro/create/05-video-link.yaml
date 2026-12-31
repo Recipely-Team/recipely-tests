@@ -1,0 +1,22 @@
+# A social video link -> the draft -> saved. Cost: one import (download, transcript, one model call).
+appId: ${APP_ID || "com.recipely.app"}
+tags: [android, authed, create-live]
+env:
+  LINK: https://www.instagram.com/reel/DcBqwv5Nsx7/
+---
+- launchApp:
+    stopApp: true
+- extendedWaitUntil: { visible: "Generate a recipe with AI", timeout: 20000 }
+- tapOn: "Generate a recipe with AI"
+- tapOn: "Import a recipe.*"
+- tapOn: "Paste a video or recipe page link"
+- inputText: ${LINK}
+- hideKeyboard
+- tapOn: "Import recipe"
+- extendedWaitUntil: { visible: "Open draft", timeout: 240000 }
+- tapOn: "Open draft"
+- extendedWaitUntil: { visible: "Preview", timeout: 30000 }
+- takeScreenshot: video-draft
+- tapOn: "Save"
+# From the second run on the account has this recipe, and the app must say so.
+- extendedWaitUntil: { visible: "Saved to your recipes.*|You.ve already imported that post", timeout: 60000 }

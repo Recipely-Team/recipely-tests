@@ -1,0 +1,18 @@
+# Continues any flow that ended on an own recipe: edit it, then copy it and keep the copy as a draft.
+appId: ${APP_ID || "com.recipely.app"}
+tags: [android, authed, create-live]
+---
+- tapOn: "Edit"
+- extendedWaitUntil: { visible: "Edit recipe", timeout: 30000 }
+- tapOn: "Medium"
+- tapOn: "Save"
+- extendedWaitUntil: { visible: "Copy to my drafts", timeout: 60000 }
+- takeScreenshot: edited
+- tapOn: "Copy to my drafts"
+- extendedWaitUntil: { visible: "Preview", timeout: 60000 }
+- takeScreenshot: copied
+- tapOn: "Spicier"
+- extendedWaitUntil: { visible: "Proposed changes", timeout: 120000 }
+- tapOn: "Discard"
+- tapOn: "Cancel"
+- tapOn: "Save to drafts"
